@@ -1,0 +1,148 @@
+.current-student-card {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+  border: 1.5px solid #e0e7ff;
+  border-radius: 22px;
+  padding: 24px 20px 22px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.07);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: card-enter 0.4s ease both;
+}
+
+.current-student-card.speaking-glow {
+  border-color: rgba(79, 70, 229, 0.55);
+  box-shadow: 0 12px 34px rgba(79, 70, 229, 0.16);
+}
+
+.completed-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.completed-icon {
+  color: var(--green-main);
+  margin-bottom: 4px;
+}
+
+.voice-mode-badge {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.voice-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.voice-pill-btn.active {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+}
+
+.voice-pill-btn.muted {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.current-roll {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.current-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.soundwave-controls {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.speaker-trigger-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c7d2fe;
+}
+
+.speaker-trigger-btn:hover,
+.speaker-trigger-btn.active {
+  background: #e0e7ff;
+  color: #3730a3;
+  box-shadow: 0 0 18px rgba(79, 70, 229, 0.2);
+}
+
+.wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+}
+
+.wave-bars span {
+  display: block;
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #6366f1;
+  opacity: 0.45;
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+.wave-bars.animating span {
+  opacity: 1;
+  animation: soundPulse 0.7s ease-in-out infinite alternate;
+}
+
+.wave-bars.animating span:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.wave-bars.animating span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.wave-bars.animating span:nth-child(3) {
+  animation-delay: 0.35s;
+}
+.wave-bars.animating span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes soundPulse {
+  0% {
+    height: 6px;
+  }
+  100% {
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .current-student-card {
+    padding: 18px 16px;
+  }
+}

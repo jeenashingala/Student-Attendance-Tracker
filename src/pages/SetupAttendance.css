@@ -1,0 +1,107 @@
+.setup-page-container {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.10), transparent 26rem),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.setup-page-container::before,
+.setup-page-container::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: rgba(129, 140, 248, 0.13);
+  filter: blur(2px);
+  pointer-events: none;
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+.setup-page-container::before {
+  top: -190px;
+  right: -80px;
+}
+
+.setup-page-container::after {
+  bottom: -240px;
+  left: -100px;
+  width: 420px;
+  height: 420px;
+  animation-delay: -5s;
+}
+
+.setup-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgba(30, 41, 59, 0.12);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  overflow: hidden;
+  animation: page-enter 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.setup-card-body {
+  padding: 10px 32px 32px;
+}
+
+.setup-welcome-note {
+  margin: 0 0 20px;
+  color: #64748b;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.setup-welcome-note span {
+  display: inline-block;
+  margin-right: 4px;
+  animation: sparkle 2.8s ease-in-out infinite;
+}
+
+.history-shortcut-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f1f5ff;
+  color: var(--indigo-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.history-shortcut-btn:hover {
+  background: #e0e7ff;
+}
+
+@media (max-width: 480px) {
+  .setup-page-container {
+    align-items: flex-start;
+    padding: 12px;
+  }
+  .setup-card {
+    border-radius: 20px;
+  }
+  .setup-card-body {
+    padding: 6px 18px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-page-container::before,
+  .setup-page-container::after,
+  .setup-card,
+  .setup-welcome-note span {
+    animation: none;
+  }
+}

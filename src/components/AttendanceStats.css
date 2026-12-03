@@ -1,0 +1,107 @@
+.stats-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-card-compact {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.035);
+}
+
+.stat-num-compact {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.stat-text-compact {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.stat-card-compact.present .stat-num-compact {
+  color: #15803d;
+}
+
+.stat-card-compact.absent .stat-num-compact {
+  color: #b91c1c;
+}
+
+.stat-card-compact.pending .stat-num-compact {
+  color: #475569;
+}
+
+.stats-grid-light {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card-light {
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card-light.pastel-blue {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.stat-card-light.pastel-green {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.stat-card-light.pastel-red {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.stat-label-light {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-value-light {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 4px 0;
+}
+
+.stat-sub-light {
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-badge {
+  border-radius: 50%;
+  padding: 1px;
+  color: #ffffff;
+}
+
+.mini-badge.green {
+  background: #16a34a;
+}
+
+.mini-badge.red {
+  background: #dc2626;
+}

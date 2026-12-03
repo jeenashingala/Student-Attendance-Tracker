@@ -1,0 +1,110 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  gap: 12px;
+}
+
+.header-light {
+  color: var(--text-dark);
+}
+
+.header-left,
+.header-right {
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+.header-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  text-align: left;
+}
+
+.header-brand-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 7px 8px rgba(79, 70, 229, 0.2));
+}
+
+.header-title-stack {
+  min-width: 0;
+}
+
+.header-brand-name {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--indigo-primary);
+  font-size: 0.61rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.header-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.header-subtitle {
+  font-size: 0.82rem;
+  margin-top: 2px;
+  opacity: 0.78;
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 14px 14px;
+    gap: 6px;
+  }
+
+  .header-brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-title {
+    font-size: 1rem;
+  }
+
+  .header-subtitle {
+    font-size: 0.74rem;
+  }
+
+  .header-back-btn,
+  .header-spacer {
+    width: 34px;
+    min-width: 34px;
+    height: 36px;
+  }
+}
+
+.header-back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: inherit;
+}
+
+.header-light .header-back-btn:hover {
+  background: rgba(17, 24, 39, 0.06);
+}
+
+.header-spacer {
+  width: 38px;
+}
