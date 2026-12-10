@@ -11,16 +11,13 @@ import {
   getHistorySessions,
   calculateCounts,
 } from './utils/storage';
+import InstallApp from './components/InstallApp';
 import './App.css';
 
 export default function App() {
   const [roster, setRoster] = useState(() => getSavedRoster());
   const [session, setSession] = useState(() => getActiveSession());
-  const [currentScreen, setCurrentScreen] = useState(() => {
-    const saved = getActiveSession();
-    if (!saved) return 'setup';
-    return saved.sessionStatus === 'Completed' ? 'summary' : 'live';
-  });
+  const [currentScreen, setCurrentScreen] = useState('setup');
 
   const [historySessions, setHistorySessions] = useState(() => getHistorySessions());
 
@@ -90,6 +87,7 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <InstallApp show={currentScreen === 'setup'} />
       {currentScreen === 'setup' && (
         <SetupAttendance
           initialValues={
